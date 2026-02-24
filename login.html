@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="pixora-api-base" content="http://127.0.0.1:5000/api" />
+    <title>Pixora | Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="section">
+      <div class="container card upload-card auth-card">
+        <h1>Login to Pixora</h1>
+        <form id="login-form" novalidate>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" type="password" required />
+          </div>
+          <p id="auth-message" class="form-message" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Login</button>
+        </form>
+        <p>Don’t have an account? <a href="register.html">Register</a></p>
+      </div>
+    </main>
+    <script src="auth.js" defer></script>
+  </body>
+</html>
