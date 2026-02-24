@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="pixora-api-base" content="http://127.0.0.1:5000/api" />
+    <title>Pixora | Capture emotions, not just images.</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="logo" href="#home">Pixora</a>
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+          >
+            🌙
+          </button>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-controls="main-nav"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#upload">Upload</a></li>
+            <li><a href="#join">Join</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><button id="logout-btn" class="nav-logout" type="button">Logout</button></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero section reveal">
+        <div class="container hero-content">
+          <h1>Capture emotions, not just images.</h1>
+          <p>
+            Pixora helps creators tell stories through feeling-first photography,
+            turning every frame into a moment that resonates.
+          </p>
+          <a class="btn" href="#features">Explore Emotions</a>
+        </div>
+      </section>
+
+      <section id="about" class="section reveal">
+        <div class="container card about-card">
+          <h2>About Pixora</h2>
+          <p>
+            Pixora is an emotion-driven photography platform where visual art and
+            human experience meet. From serene to vibrant moods, Pixora curates
+            imagery that reflects what people feel, not just what they see.
+          </p>
+        </div>
+      </section>
+
+      <section id="features" class="section reveal">
+        <div class="container">
+          <h2>Features</h2>
+          <div class="feature-grid">
+            <article class="card feature-card">
+              <h3>Mood Discovery</h3>
+              <p>
+                Explore photo collections organized by emotion, from calm and
+                reflective to bold and energetic.
+              </p>
+            </article>
+            <article class="card feature-card">
+              <h3>Upload &amp; Express</h3>
+              <p>
+                Share your own captures and tag the emotions behind each image
+                to connect with like-minded creators.
+              </p>
+            </article>
+            <article class="card feature-card">
+              <h3>AI Curation</h3>
+              <p>
+                Receive thoughtful recommendations powered by AI to help your
+                gallery feel cohesive and authentic.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section reveal">
+        <div class="container">
+          <h2>Gallery Preview</h2>
+          <div class="filter-row" role="toolbar" aria-label="Filter gallery by emotion">
+            <button class="filter-btn is-active" data-emotion="All" type="button">All</button>
+            <button class="filter-btn" data-emotion="Calm" type="button">Calm</button>
+            <button class="filter-btn" data-emotion="Joyful" type="button">Joyful</button>
+            <button class="filter-btn" data-emotion="Nostalgic" type="button">Nostalgic</button>
+            <button class="filter-btn" data-emotion="Dreamy" type="button">Dreamy</button>
+            <button class="filter-btn" data-emotion="Solitude" type="button">Solitude</button>
+          </div>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <section id="upload" class="section reveal">
+        <div class="container card upload-card">
+          <h2>Upload Your Emotion</h2>
+          <form id="upload-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="photo-title">Photo title</label>
+                <input id="photo-title" name="photo-title" type="text" required />
+              </div>
+              <div class="form-field">
+                <label for="emotion-tag">Emotion tag</label>
+                <input id="emotion-tag" name="emotion-tag" type="text" required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="photo-url">Image URL (optional if uploading file)</label>
+              <input id="photo-url" name="photo-url" type="url" placeholder="https://..." />
+            </div>
+            <div class="form-field">
+              <label for="photo-file">Image file upload (optional if URL provided)</label>
+              <input id="photo-file" name="photo-file" type="file" accept="image/*" />
+            </div>
+            <div class="form-field">
+              <label for="photo-description">Caption</label>
+              <textarea
+                id="photo-description"
+                name="photo-description"
+                rows="4"
+                maxlength="140"
+                required
+              ></textarea>
+              <p id="caption-counter" class="caption-counter">0 / 140</p>
+            </div>
+
+            <div class="form-field preview-wrap">
+              <p class="preview-label">Live preview</p>
+              <img id="upload-preview" class="upload-preview" alt="Uploaded image preview" />
+            </div>
+
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit">Submit Emotion</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="join" class="section cta-section reveal">
+        <div class="container cta-content card">
+          <h2>Ready to Create with Feeling?</h2>
+          <a class="btn" href="#home">Join the calm creative revolution</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Pixora. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <div id="image-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-backdrop" data-close="modal"></div>
+      <div class="modal-content" role="document">
+        <button class="modal-close" type="button" aria-label="Close image viewer" data-close="modal">×</button>
+        <img id="modal-image" alt="Expanded gallery preview" />
+        <div class="modal-meta">
+          <span id="modal-emotion" class="emotion-tag"></span>
+          <p id="modal-caption"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="pixora-api-base" content="http://127.0.0.1:5000/api" />
+    <title>Pixora | Register</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="section">
+      <div class="container card upload-card auth-card">
+        <h1>Create your Pixora account</h1>
+        <form id="register-form" novalidate>
+          <div class="form-field">
+            <label for="username">Username</label>
+            <input id="username" type="text" required />
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" type="password" minlength="6" required />
+          </div>
+          <p id="auth-message" class="form-message" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+      </div>
+    </main>
+    <script src="auth.js" defer></script>
+  </body>
+</html>
